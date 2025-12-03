@@ -1,101 +1,32 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Markus | Laiturit mökkirantaan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laituri mökillesi – käsityönä tehtynä</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="brand">Markus Laiturit</div>
-    <nav class="nav">
-      <a href="#hero">Etusivu</a>
-      <a href="#features">Miksi minut</a>
-      <a href="#cta">Kysy hinta</a>
-    </nav>
-  </header>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-text">
+        <h1>Laiturit käsityönä mökeille</h1>
 
-  <main>
-    <section id="hero" class="hero">
-      <div class="hero__content">
-        <div class="eyebrow-row">
-          <p class="eyebrow">Markus • 40-vuotias laiturintekijä</p>
-          <span class="eyebrow eyebrow--pill">Loviisa – Porvoo</span>
-        </div>
-        <h1>Laiturit mökkirantaan – käsityönä tehty paikallisesti</h1>
-        <p class="lede">Olen 40-vuotias laiturintekijä, joka tekee laiturit kesäisin harrastuksena. Teen sinulle kestävän, yksinkertaisen ja toimivan laiturin mökkirantaan.</p>
-        <div class="hero__meta">
-          <span class="pill">Rakennus paikan päällä</span>
-          <span class="pill">Puurunko &amp; ruostumattomat kiinnikkeet</span>
-          <span class="pill">Valmis 3–4 viikossa</span>
-        </div>
-        <div class="hero__actions">
-          <a class="button button--primary" href="#cta">Kysy hinta-arviota</a>
-          <a class="button button--ghost" href="tel:0401234567">Soita 040 123 4567</a>
-        </div>
-        <p class="hero__note">Lähetä kuva rannasta tai kerro olosuhteet – vastaan saman päivän aikana ja sovitaan käynti.</p>
-        <div class="hero__contact">
-          <div class="contact-chip">
-            <span class="contact-label">Soita</span>
-            <a href="tel:0401234567">040 123 4567</a>
-          </div>
-          <div class="contact-chip">
-            <span class="contact-label">Lähetä kuva</span>
-            <a href="mailto:markus@example.com?subject=Laituri%20mokkirantaan&body=Liit%C3%A4%20kuva%20tai%20kuvaus%20rannasta:">markus@example.com</a>
-          </div>
+        <p class="hero-lead">
+          Valmistan ja asennan mökkilaitureita Etelä‑Suomen alueella vankalla ammattitaidolla.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#yhteys" class="btn btn-primary">Pyydä tarjous</a>
+          <a href="#esimerkit" class="btn btn-secondary">Katso esimerkit</a>
         </div>
       </div>
-      <div class="hero__visual" role="presentation" aria-hidden="true">
-        <div class="visual__tag">Rakennettu rannassasi</div>
-        <div class="visual__badge">
-          <span>3–4 viikkoa</span>
-          <small>ensikontaktista valmiiseen laituriin</small>
-        </div>
-        <div class="visual__note">
-          <p>Teen rungon paikan päällä, sovitetaan korkeus ja kulku.</p>
-          <span>Vastaan kyselyihin samana iltana.</span>
-        </div>
-      </div>
-      <div class="hero__card">
-        <p class="card__label">Näin edetään</p>
-        <ol class="card__list card__list--ordered">
-          <li>Lähetät kuvan tai soitat, käydään toiveet läpi.</li>
-          <li>Sovitaan mitat, materiaalit ja tarkka aikataulu.</li>
-          <li>Rakennan rungon ja asennan laiturin mökkirantaan.</li>
-        </ol>
-      </div>
-    </section>
 
-    <section id="features" class="feature-grid">
-      <article class="feature">
-        <h2>Kokemus mökkirannoista</h2>
-        <p>Tiedän millaista rantaa laiturin pitää kestää. Sovitan rakenteen vedenkorkeuden ja maaston mukaan.</p>
-      </article>
-      <article class="feature">
-        <h2>Kevyt yhteydenotto</h2>
-        <p>Kerro rannasta ja toiveista, niin annan suuntaa-antavan hinnan nopeasti.</p>
-      </article>
-      <article class="feature">
-        <h2>Selkeät materiaalit</h2>
-        <p>Käytän kestävää puuta ja ruostumattomia kiinnikkeitä. Ei turhaa koristelua, vain toimiva laituri.</p>
-      </article>
-    </section>
+      <div class="hero-image" aria-hidden="true"></div>
+    </div>
+  </section>
 
-    <section id="cta" class="cta">
-      <div class="cta__text">
-        <h2>Tarvitsetko laiturin tänä kesänä?</h2>
-        <p>Jätä viesti tai soitto. Kerro mökkirannan sijainti ja toive, niin sovitaan aikataulusta ja hinnasta.</p>
-      </div>
-      <a class="button button--primary" href="mailto:markus@example.com?subject=Laituri%20mokkirantaan">Lähetä sähköposti</a>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <small>Markus Laiturit – tehdään kestävä laituri mökillesi.</small>
-  </footer>
 </body>
 </html>
