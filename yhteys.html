@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ota yhteyttä – Laiturit mökeille</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">Markus</div>
+      <nav class="nav-links">
+        <a href="index.html">Etusivu</a>
+        <a href="palvelut.html">Palvelut</a>
+        <a href="hinnat.html">Hinnasto</a>
+        <a href="portfolio.html">Aikaisemmat työni</a>
+        <a href="tietoa.html">Tietoa minusta</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- YHTEYS-SIVUN HERO -->
+  <section class="contact-hero">
+    <div class="contact-hero-inner">
+      <h1 class="contact-hero-title">Ota yhteyttä</h1>
+      <p class="contact-hero-lead">
+        Kerro lyhyesti millaista laituri- tai mökkiprojektia suunnittelet. Vastaan yleensä 1–2 arkipäivän sisällä.
+      </p>
+    </div>
+  </section>
+
+  <!-- VARSINAINEN YHTEYS-OSIO (sama rakenne kuin etusivulla) -->
+  <section id="yhteys" class="contact">
+    <div class="contact-inner">
+      <!-- Vasen: otsikko + lomake -->
+      <div class="contact-left">
+        <h2 class="contact-title">Lähetä viesti</h2>
+        <p class="contact-lead">
+          Voit jättää viestin lomakkeella tai ottaa yhteyttä suoraan puhelimitse tai sähköpostilla.
+        </p>
+        <form class="contact-form">
+          <label class="contact-field">
+            <span class="contact-label">Nimi</span>
+            <input type="text" name="nimi" placeholder="Nimi">
+          </label>
+          <label class="contact-field">
+            <span class="contact-label">Puhelin</span>
+            <input type="tel" name="puhelin" placeholder="Puhelin">
+          </label>
+          <label class="contact-field">
+            <span class="contact-label">Sähköposti</span>
+            <input type="email" name="email" placeholder="Sähköposti">
+          </label>
+          <label class="contact-field">
+            <span class="contact-label">Viesti</span>
+            <textarea name="viesti" rows="4" placeholder="Kerro lyhyesti projektista tai kysymyksestäsi"></textarea>
+          </label>
+          <button type="submit" class="contact-submit">Lähetä viesti</button>
+        </form>
+      </div>
+
+      <!-- Oikea: yhteystiedot-kortti -->
+      <aside class="contact-card">
+        <h3 class="contact-card-title">Yhteystiedot</h3>
+        <ul class="contact-list">
+          <li><span class="contact-icon">📞</span>040 123 4567</li>
+          <li><span class="contact-icon">✉️</span>markus@example.com</li>
+          <li><span class="contact-icon">💬</span>WhatsApp / Facebook</li>
+        </ul>
+
+        <div class="contact-map">
+          <img src="photos/keskisuomi-map.png" alt="Toiminta-alue: Keski-Suomi" />
+        </div>
+
+        <div class="contact-area">
+          <div class="contact-area-title">Toiminta-alue</div>
+          <div class="contact-area-text">Keski-Suomi</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col footer-brand">
+        <div class="footer-logo">Markus</div>
+        <p class="footer-text">
+          Käsityönä tehdyt laiturit ja mökkirakenteet Keski-Suomen alueella. Pitkä kokemus,
+          reilu hinnoittelu ja viimeistelty työnjälki.
+        </p>
+      </div>
+
+      <div class="footer-col footer-links">
+        <h3 class="footer-col-title">Sivun osiot</h3>
+        <ul>
+          <li><a href="index.html#info">Tietoa minusta</a></li>
+          <li><a href="index.html#suunnittelu">Laiturit</a></li>
+          <li><a href="index.html#miksi">Miksi valita minut</a></li>
+          <li><a href="yhteys.html">Yhteydenotto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <h3 class="footer-col-title">Yhteystiedot</h3>
+        <ul>
+          <li>📞 040 123 4567</li>
+          <li>✉️ markus@example.com</li>
+          <li>💬 WhatsApp / Facebook</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy">
+        © 2025 Markus – Laiturit mökeille
+      </span>
+      <span class="footer-credit">
+        Sivun toteutus: VekeVekkuli
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
+

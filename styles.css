@@ -7,26 +7,96 @@ body {
   color: #132018;
 }
 
-/* HERO-KOKONAISUUS */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  justify-content: stretch;
-  align-items: stretch;
-  padding: 0;
+/* YLÄPALKki */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: rgba(246, 239, 228, 0);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  z-index: 999;
 }
+
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0c2318;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: #0c2318;
+  transition: opacity 0.2s ease;
+}
+
+.nav-links a:hover {
+  opacity: 0.6;
+}
+
+/* Jotta hero ei jää palkin alle */
+.hero {
+  height: 100vh;
+  width: 100%;
+  background-image: url("photos/markus-hero.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(246, 239, 228, 0.95) 0%,   /* ihan vasen, tekstin tausta */
+    rgba(246, 239, 228, 0.8) 28%,
+    rgba(246, 239, 228, 0.4) 50%,
+    rgba(246, 239, 228, 0.15) 65%,
+    transparent 80%                 /* tästä eteenpäin ei enää filtteriä */
+  );
+  z-index: 0;
+}
+
+/* HERO-KOKONAISUUS */
+/* (Removed old .hero rule and replaced with above) */
 
 /* Kortti, jossa teksti + kuva */
 .hero-card {
   width: 100%;
-  height: 100vh;
-  background: #f6efe4; /* sama kuin body */
-  border-radius: 0;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  overflow: hidden;
+  height: auto;
+  display: flex;
+  align-items: center;
   position: relative;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0);
+  z-index: 1;
 }
 
 .hero-card > * {
@@ -104,28 +174,7 @@ body {
 }
 
 /* Kuvapuoli */
-.hero-image {
-  background-image: url("photos/markus-hero.png");
-  background-size: cover;
-  background-position: center right;
-  position: relative;
-}
-
-/* Kevyt liukuväri vasemmalta, että teksti ja kuva sulautuu */
-.hero-image::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -70px;              /* menee vähän tekstipuolen päälle */
-  width: 140px;             /* kapea haalistusalue reunan kohdalla */
-  background: linear-gradient(
-    to right,
-    #f6efe4 0%,             /* täysin sama vaalea kuin tausta */
-    rgba(246, 239, 228, 0.0) 100%
-  );
-  pointer-events: none;
-}
+/* Removed .hero-image and .hero-image::before rules */
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
@@ -171,30 +220,1499 @@ body {
 }
 
 
+/* MARKUS-ESITTELYOSIO */
 
+.about {
+  padding: 120px 24px;
+  background: #f6efe4;
+}
 
+.about-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
 
+.about-image {
+  background: #f6efe4;
+}
 
+.about-image img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+}
 
+/* tekstipuoli */
 
+.about-heading {
+  font-size: 2.8rem;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: #0c2318;
+  letter-spacing: -0.4px;
+}
 
+.about-subtitle {
+  font-style: italic;
+  font-size: 1.1rem;
+  margin: 0 0 28px;
+  color: #3a463b;
+}
 
+.about-body {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #233025;
+  max-width: 520px;
+}
 
+/* responsiivisuus */
 
+@media (max-width: 900px) {
+  .about {
+    padding: 80px 20px 96px;
+  }
 
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 
+  .about-heading {
+    font-size: 2.2rem;
+  }
 
+  .about-body {
+    max-width: none;
+  }
+}
 
+/* LAITUREIDEN SUUNNITTELU & RAKENTAMINEN -OSIO */
 
+.service-detail {
+  padding: 120px 24px;
+  background: #f6efe4;
+}
 
+.service-detail-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
 
+/* vasen teksti */
 
+.service-detail-heading {
+  font-size: 3rem;
+  line-height: 1.05;
+  margin: 0 0 24px;
+  color: #0c2318;
+  letter-spacing: -0.5px;
+}
 
+.service-detail-lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0 0 28px;
+  color: #233025;
+  max-width: 520px;
+}
 
+.service-detail-list {
+  margin: 0 0 32px;
+  padding-left: 1.3rem;
+  color: #233025;
+  line-height: 1.7;
+}
 
+/* nappi + hinta */
 
+.service-detail-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
 
+.service-detail-price {
+  font-size: 1rem;
+  color: #233025;
+}
 
+.service-detail-price strong {
+  font-weight: 700;
+}
 
+/* oikea kuva + lainaus */
 
+.service-detail-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
+.service-detail-image {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+
+.service-detail-quote {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+/* responsiivisuus */
+
+@media (max-width: 900px) {
+  .service-detail {
+    padding: 80px 20px 96px;
+  }
+
+  .service-detail-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .service-detail-heading {
+    font-size: 2.4rem;
+  }
+}
+
+/* 6-BOX SECTION */
+
+.big-six {
+  height: 210vh;
+  background: #f6efe4;
+  padding: 0;
+  margin: 0;
+}
+
+.big-six-inner {
+  display: grid;
+  grid-template-columns: 50vw 50vw;
+  grid-template-rows: repeat(3, 70vh);
+  width: 100vw;
+  height: 210vh;
+}
+
+.big-six-box {
+  width: 50vw;
+  height: 70vh;
+  border: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+
+}
+
+.six-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.six-text {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #0c2318;
+}
+
+.six-text h3 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.six-text p {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.six-text blockquote {
+  font-style: italic;
+  font-size: 1rem;
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* MIKSI VALITA MINUT -OSIO */
+
+.why {
+  padding: 120px 24px;
+  background: #f6efe4;
+}
+
+.why-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.why-title {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin: 0 0 56px;
+  color: #0c2318;
+  letter-spacing: -0.4px;
+}
+
+/* 4 laatikkoa */
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 80px;
+  margin-bottom: 56px;
+}
+
+.why-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.why-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 2px solid #0c2318;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.why-item-title {
+  font-size: 1.4rem;
+  margin: 0;
+  color: #0c2318;
+}
+
+.why-item-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+/* ala-lainaus */
+
+.why-quote {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+.why-quote-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 2px solid #0c2318;
+  margin-right: 12px;
+  font-size: 20px;
+}
+
+.why-quote-text {
+  display: block;
+}
+
+/* responsiivisuus */
+
+@media (max-width: 900px) {
+  .why {
+    padding: 80px 20px 96px;
+  }
+
+  .why-title {
+    font-size: 2.4rem;
+    margin-bottom: 40px;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 28px 0;
+  }
+
+  .why-quote {
+    text-align: center;
+  }
+}
+
+/* PALVELUT-SIVU */
+
+.services-hero {
+  padding: 140px 24px 80px;
+  background: #f6efe4;
+}
+
+.services-hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.services-hero-title {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: #0c2318;
+  letter-spacing: -0.4px;
+}
+
+.services-hero-lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #233025;
+  max-width: 520px;
+}
+
+/* pääpalvelut-gridi */
+
+.services-main {
+  padding: 40px 24px 140px;
+  background: #f6efe4;
+}
+
+.services-main-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.services-section-title {
+  font-size: 2.2rem;
+  margin: 0 0 24px;
+  color: #0c2318;
+}
+
+.services-intro {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #233025;
+  margin: 0 0 32px;
+  max-width: 520px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-bottom: 72px;
+}
+
+.service-card {
+  background: #f0e7d8;
+  border-radius: 18px;
+  padding: 28px 26px 24px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-card-icon {
+  font-size: 1.6rem;
+}
+
+.service-card-title {
+  font-size: 1.25rem;
+  margin: 0;
+  color: #0c2318;
+}
+
+.service-card-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+/* prosessi */
+
+.process-section {
+  margin-top: 64px;
+  margin-bottom: 64px;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.process-step {
+  background: #f6efe4;
+  border-radius: 18px;
+  padding: 18px 18px 20px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.process-step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 2px solid #0c2318;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.process-step-title {
+  font-size: 1.05rem;
+  margin: 0 0 4px;
+  color: #0c2318;
+}
+
+.process-step-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #233025;
+}
+
+/* FAQ */
+
+.faq-section {
+  margin-bottom: 72px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-item {
+  background: #f6efe4;
+  border-radius: 14px;
+  padding: 18px 18px 20px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.faq-question {
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: #0c2318;
+}
+
+.faq-answer {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #233025;
+}
+
+/* CTA */
+
+.services-cta {
+  margin-top: 48px;
+  padding: 32px 28px 32px;
+  border-radius: 22px;
+  background: #0f291c;
+  color: #f6efe4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.services-cta-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 480px;
+}
+
+.services-cta .btn-primary {
+  background: #f6efe4;
+  color: #0f291c;
+  border-color: #f6efe4;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.services-cta .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* responsiivisuus palvelut-sivulle */
+
+@media (max-width: 900px) {
+  .services-hero {
+    padding: 120px 20px 56px;
+  }
+
+  .services-hero-title {
+    font-size: 2.4rem;
+  }
+
+  .services-main {
+    padding: 0 20px 96px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* HINNAT-SIVU – HINNASTO */
+
+.pricing-hero {
+  padding: 140px 24px 80px;
+  background: #f6efe4;
+}
+
+.pricing-hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.pricing-hero-title {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: #0c2318;
+  letter-spacing: -0.4px;
+}
+
+.pricing-hero-lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #233025;
+  max-width: 520px;
+}
+
+/* hinnastokortit + selitteet */
+
+.pricing-main {
+  padding: 40px 24px 140px;
+  background: #f6efe4;
+}
+
+.pricing-main-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pricing-section-title {
+  font-size: 2.1rem;
+  margin: 0 0 20px;
+  color: #0c2318;
+}
+
+.pricing-intro {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #233025;
+  margin: 0 0 28px;
+  max-width: 540px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 56px;
+}
+
+.pricing-card {
+  background: #f0e7d8;
+  border-radius: 18px;
+  padding: 22px 22px 24px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pricing-card-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b716a;
+}
+
+.pricing-card-title {
+  font-size: 1.25rem;
+  margin: 0;
+  color: #0c2318;
+}
+
+.pricing-card-desc {
+  margin: 4px 0 4px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+.pricing-card-price {
+  margin: 4px 0 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #0c2318;
+}
+
+.pricing-card-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #3a463b;
+}
+
+/* Miten hinta muodostuu */
+
+.pricing-factors {
+  margin-bottom: 40px;
+}
+
+.pricing-factors-title {
+  font-size: 1.4rem;
+  margin: 0 0 10px;
+  color: #0c2318;
+}
+
+.pricing-factors-text {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+.pricing-factors-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+/* matkakulut */
+
+.pricing-travel {
+  margin-bottom: 40px;
+  padding: 16px 18px 18px;
+  border-radius: 14px;
+  background: rgba(15, 41, 28, 0.06);
+  border: 1px solid rgba(15, 41, 28, 0.18);
+}
+
+.pricing-travel-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0c2318;
+}
+
+.pricing-travel-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+/* CTA */
+
+.pricing-cta {
+  margin-top: 24px;
+  padding: 26px 24px 28px;
+  border-radius: 22px;
+  background: #0f291c;
+  color: #f6efe4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pricing-cta-text {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  max-width: 460px;
+}
+
+.pricing-cta .btn-primary {
+  background: #f6efe4;
+  color: #0f291c;
+  border-color: #f6efe4;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.pricing-cta .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* responsiivisuus hinnat-sivulle */
+
+@media (max-width: 900px) {
+  .pricing-hero {
+    padding: 120px 20px 56px;
+  }
+
+  .pricing-hero-title {
+    font-size: 2.4rem;
+  }
+
+  .pricing-main {
+    padding: 24px 20px 96px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* PORTFOLIO-SIVU – VALMIIT PROJEKTIT */
+
+.portfolio-hero {
+  padding: 140px 24px 80px;
+  background: #f6efe4;
+}
+
+.portfolio-hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.portfolio-hero-title {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: #0c2318;
+  letter-spacing: -0.4px;
+}
+
+.portfolio-hero-lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #233025;
+  max-width: 520px;
+}
+
+/* projektikortit */
+
+.portfolio-list {
+  padding: 40px 24px 120px;
+  background: #f6efe4;
+}
+
+.portfolio-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.portfolio-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.3fr);
+  gap: 32px;
+  background: #f0e7d8;
+  border-radius: 20px;
+  padding: 24px 24px 26px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+
+.project-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-title {
+  font-size: 1.5rem;
+  margin: 0;
+  color: #0c2318;
+}
+
+.project-meta {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #3a463b;
+  font-style: italic;
+}
+
+.project-desc {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: #233025;
+}
+
+.project-quote {
+  margin: 8px 0 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #233025;
+  font-style: italic;
+}
+
+/* ENNEN / JÄLKEEN -OSIO */
+
+.before-after {
+  padding: 0 24px 120px;
+  background: #f6efe4;
+}
+
+.before-after-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.before-after-title {
+  font-size: 2.2rem;
+  margin: 0 0 20px;
+  color: #0c2318;
+}
+
+.before-after-lead {
+  margin: 0 0 28px;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #233025;
+  max-width: 520px;
+}
+
+.before-after-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ba-case {
+  background: #f0e7d8;
+  border-radius: 18px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.06);
+}
+
+.ba-case-title {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+  color: #0c2318;
+}
+
+.ba-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ba-image-placeholder {
+  border-radius: 10px;
+  border: 1px dashed rgba(0, 0, 0, 0.2);
+  padding: 24px 10px;
+  font-size: 0.88rem;
+  text-align: center;
+  color: #3a463b;
+  background: rgba(246, 239, 228, 0.8);
+}
+
+.ba-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+/* portfolio CTA */
+
+.portfolio-cta {
+  padding: 0 24px 140px;
+  background: #f6efe4;
+}
+
+.portfolio-cta-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  border-radius: 22px;
+  background: #0f291c;
+  color: #f6efe4;
+  padding: 28px 24px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.portfolio-cta-text {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  max-width: 460px;
+}
+
+.portfolio-cta .btn-primary {
+  background: #f6efe4;
+  color: #0f291c;
+  border-color: #f6efe4;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.portfolio-cta .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* responsiivisuus portfolio-sivulle */
+
+@media (max-width: 900px) {
+  .portfolio-hero {
+    padding: 120px 20px 56px;
+  }
+
+  .portfolio-hero-title {
+    font-size: 2.4rem;
+  }
+
+  .portfolio-list {
+    padding: 32px 20px 100px;
+  }
+
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .before-after {
+    padding: 0 20px 96px;
+  }
+
+  .before-after-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-cta {
+    padding: 0 20px 96px;
+  }
+
+  .portfolio-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* TIETOA-SIVU (MARKUS-ESITTELY SIVU) */
+
+.about-hero {
+  padding: 140px 24px 80px;
+  background: #f6efe4;
+}
+
+.about-hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.about-hero-title {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: #0c2318;
+  letter-spacing: -0.4px;
+}
+
+.about-hero-lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #233025;
+  max-width: 520px;
+}
+
+/* Arvot / tapa toimia -osio */
+
+.values {
+  padding: 40px 24px 80px;
+  background: #f6efe4;
+}
+
+.values-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.values-title {
+  font-size: 2.2rem;
+  margin: 0 0 24px;
+  color: #0c2318;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 40px;
+}
+
+.value-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.value-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #0c2318;
+}
+
+.value-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid #0c2318;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.value-text {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+/* henkilökohtainen kohta */
+
+.about-personal {
+  padding: 0 24px 56px;
+  background: #f6efe4;
+}
+
+.about-personal-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.about-personal-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #233025;
+  margin: 0;
+  font-style: italic;
+}
+
+/* CTA */
+
+.about-cta {
+  padding: 0 24px 140px;
+  background: #f6efe4;
+}
+
+.about-cta-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 24px 28px;
+  border-radius: 22px;
+  background: #0f291c;
+  color: #f6efe4;
+}
+
+.about-cta-text {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.about-cta .btn-primary {
+  background: #f6efe4;
+  color: #0f291c;
+  border-color: #f6efe4;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.about-cta .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* responsiivisuus tietoa-sivulle */
+
+@media (max-width: 900px) {
+  .about-hero {
+    padding: 120px 20px 56px;
+  }
+
+  .about-hero-title {
+    font-size: 2.4rem;
+  }
+
+  .values {
+    padding: 32px 20px 64px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-personal {
+    padding: 0 20px 48px;
+  }
+
+  .about-cta {
+    padding: 0 20px 96px;
+  }
+
+  .about-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* YHTEYS-SIVUN HERO-OSIO */
+
+.contact-hero {
+  padding: 140px 24px 80px;
+  background: #f6efe4;
+}
+
+.contact-hero-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-hero-title {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: #0c2318;
+  letter-spacing: -0.4px;
+}
+
+.contact-hero-lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #233025;
+  max-width: 520px;
+}
+
+@media (max-width: 900px) {
+  .contact-hero {
+    padding: 120px 20px 64px;
+  }
+
+  .contact-hero-title {
+    font-size: 2.4rem;
+  }
+}
+
+/* OTA YHTEYTTÄ -OSIO */
+
+.contact {
+  padding: 120px 24px 140px;
+  background: #f6efe4;
+}
+
+.contact-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.contact-title {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin: 0 0 24px;
+  color: #0c2318;
+  letter-spacing: -0.4px;
+}
+
+.contact-lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #233025;
+  max-width: 520px;
+  margin: 0 0 32px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: #233025;
+}
+
+.contact-label {
+  font-weight: 500;
+}
+
+.contact-field input,
+.contact-field textarea {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid #e0d4c2;
+  background: #f6efe4;
+  font: inherit;
+  color: #233025;
+  outline: none;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+  border-color: #0f291c;
+}
+
+.contact-submit {
+  margin-top: 12px;
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #0f291c;
+  color: #fdf7ee;
+  box-shadow: 0 8px 20px rgba(15, 41, 28, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.contact-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15, 41, 28, 0.5);
+}
+
+/* oikea kortti */
+
+.contact-card {
+  background: #f0e7d8;
+  border-radius: 24px;
+  padding: 32px 32px 36px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-card-title {
+  font-size: 1.6rem;
+  margin: 0 0 4px;
+  color: #0c2318;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 1rem;
+  color: #233025;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-icon {
+  width: 24px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.contact-map {
+  margin: 12px 0 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.contact-map img {
+  max-width: 180px;
+  height: auto;
+  display: block;
+}
+
+.contact-area {
+  margin-top: auto;
+}
+
+.contact-area-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0c2318;
+  margin-bottom: 4px;
+}
+
+.contact-area-text {
+  font-size: 1rem;
+  color: #233025;
+}
+
+@media (max-width: 900px) {
+  .contact {
+    padding: 80px 20px 96px;
+  }
+
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-title {
+    font-size: 2.4rem;
+  }
+
+  .contact-card {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+/* FOOTER / ALAPALKKI */
+.footer {
+  background: #0f291c;
+  color: #f6efe4;
+  padding: 40px 24px 28px;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+.footer-col {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.footer-text {
+  margin: 0;
+  max-width: 320px;
+}
+
+.footer-col-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.footer-links ul,
+.footer-contact ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer a {
+  color: #f6efe4;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  opacity: 0.85;
+  gap: 12px;
+}
+
+.footer-credit {
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    padding: 32px 20px 24px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
