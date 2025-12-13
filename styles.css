@@ -1,3 +1,39 @@
+  .contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: #0c2318;
+  }
+
+  .contact-info-item a {
+    color: #0c2318;
+    text-decoration: none;
+  }
+
+  .contact-info-item a:hover {
+    text-decoration: underline;
+  }
+
+  .contact-info-icon {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-info-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: #0c2318;
+  }
 /* Perustausta koko sivulle */
 body {
   margin: 0;
@@ -5,6 +41,68 @@ body {
     sans-serif;
   background: #f6efe4; /* pehmeä beige */
   color: #132018;
+}
+
+/* Yleinen scroll-fade + slide -animaatio osioille */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-init.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger-efekti korteille (palvelut + hinnasto + prosessi) */
+/* Nollataan mahdollinen viive alkutilassa */
+.services-grid .service-card.reveal-init,
+.process-steps .process-step.reveal-init,
+.pricing-grid .pricing-card.reveal-init {
+  transition-delay: 0s;
+}
+
+/* Palvelut – palvelukortit */
+.services-grid .service-card.reveal-visible:nth-child(1) {
+  transition-delay: 0s;
+}
+.services-grid .service-card.reveal-visible:nth-child(2) {
+  transition-delay: 0.06s;
+}
+.services-grid .service-card.reveal-visible:nth-child(3) {
+  transition-delay: 0.12s;
+}
+.services-grid .service-card.reveal-visible:nth-child(4) {
+  transition-delay: 0.18s;
+}
+
+/* Prosessi-vaiheet */
+.process-steps .process-step.reveal-visible:nth-child(1) {
+  transition-delay: 0s;
+}
+.process-steps .process-step.reveal-visible:nth-child(2) {
+  transition-delay: 0.06s;
+}
+.process-steps .process-step.reveal-visible:nth-child(3) {
+  transition-delay: 0.12s;
+}
+.process-steps .process-step.reveal-visible:nth-child(4) {
+  transition-delay: 0.18s;
+}
+
+/* Hinnasto – hinnastokortit */
+.pricing-grid .pricing-card.reveal-visible:nth-child(1) {
+  transition-delay: 0s;
+}
+.pricing-grid .pricing-card.reveal-visible:nth-child(2) {
+  transition-delay: 0.06s;
+}
+.pricing-grid .pricing-card.reveal-visible:nth-child(3) {
+  transition-delay: 0.12s;
+}
+.pricing-grid .pricing-card.reveal-visible:nth-child(4) {
+  transition-delay: 0.18s;
 }
 
 /* YLÄPALKki */
@@ -26,7 +124,7 @@ body {
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 0 24px;
 }
 
@@ -42,20 +140,39 @@ body {
 }
 
 .nav-links a {
+  position: relative;
   font-size: 1rem;
   font-weight: 500;
   text-decoration: none;
   color: #0c2318;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .nav-links a:hover {
-  opacity: 0.6;
+  opacity: 0.8;
+}
+
+/* Hover-alleviivaus naville */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: #0c2318;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease-out;
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
 }
 
 /* Jotta hero ei jää palkin alle */
 .hero {
-  height: 100vh;
+  height: 100vh;        
   width: 100%;
   background-image: url("photos/markus-hero.png");
   background-size: cover;
@@ -82,6 +199,16 @@ body {
     transparent 80%                 /* tästä eteenpäin ei enää filtteriä */
   );
   z-index: 0;
+}
+
+/* Scroll‑based darkening overlay */
+.hero-darken {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.15s linear;
 }
 
 /* HERO-KOKONAISUUS */
@@ -121,12 +248,76 @@ body {
   letter-spacing: -0.5px;
 }
 
+/* Premium letter‑spacing intro animation */
+.hero-title {
+  display: inline-block;
+  animation: heroLetterOpen 0.9s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes heroLetterOpen {
+  0% {
+    opacity: 0;
+    letter-spacing: -4px;
+    transform: translateY(6px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: -0.5px; /* matches your current heading style */
+    transform: translateY(0);
+  }
+}
+
+/* Fade-up animation for hero lead text */
 .hero-lead {
   font-size: 1.03rem;
   line-height: 1.55;
   margin: 0 0 40px;
   max-width: 420px;
   color: #2d362f;
+  opacity: 0;
+  animation: heroFadeUp 1s ease-out forwards;
+  animation-delay: 0.25s;
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Buttons fade and pop */
+.hero-buttons .btn {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: heroBtnIn 0.75s ease-out forwards;
+}
+
+.hero-buttons .btn:nth-child(1) {
+  animation-delay: 0.45s;
+}
+
+.hero-buttons .btn:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+@keyframes heroBtnIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Napit */
@@ -220,6 +411,11 @@ body {
 }
 
 
+/* Nämä osiot saavat scroll-reveal -efektin JS:n kautta:
+   .about-inner, .service-detail-inner, .big-six-box,
+   .why-item, .service-card, .pricing-card, .project-card 
+*/
+
 /* MARKUS-ESITTELYOSIO */
 
 .about {
@@ -268,6 +464,24 @@ body {
   line-height: 1.8;
   color: #233025;
   max-width: 520px;
+}
+ 
+.about-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.about-placeholder .line {
+  height: 19px;
+  width: 100%;
+  background: rgba(0,0,0,0.12);
+  border-radius: 4px;
+}
+
+.about-placeholder .line.short {
+  width: 60%;
 }
 
 /* responsiivisuus */
@@ -447,6 +661,14 @@ body {
   opacity: 0.8;
 }
 
+.six-img-label {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #233025;
+  opacity: 0.8;
+  text-align: center;
+}
+
 /* MIKSI VALITA MINUT -OSIO */
 
 .why {
@@ -558,10 +780,11 @@ body {
   }
 }
 
+
 /* PALVELUT-SIVU */
 
 .services-hero {
-  padding: 140px 24px 80px;
+  padding: 120px 24px 40px;
   background: #f6efe4;
 }
 
@@ -588,7 +811,7 @@ body {
 /* pääpalvelut-gridi */
 
 .services-main {
-  padding: 40px 24px 140px;
+  padding: 8px 24px 140px;
   background: #f6efe4;
 }
 
@@ -626,6 +849,61 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.service-card-wide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.service-card-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+.service-delivery-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.service-delivery-item img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.taller-image img {
+  height: 420px;        /* paljon korkeampi */
+  object-fit: cover;    /* tekee kuvasta kapeamman ja tiiviimmän */
+  object-position: center;
+}
+
+.service-delivery-item figcaption {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #3a463b;
+}
+
+.services-note {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #233025;
+}
+
+@media (max-width: 900px) {
+  .service-delivery-images {
+    grid-template-columns: 1fr;
+  }
 }
 
 .service-card-icon {
@@ -725,6 +1003,24 @@ body {
   color: #233025;
 }
 
+.faq-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.faq-placeholder .faq-line {
+  height: 14px;
+  width: 100%;
+  background: rgba(0,0,0,0.12);
+  border-radius: 4px;
+}
+
+.faq-placeholder .faq-line.short {
+  width: 60%;
+}
+
 /* CTA */
 
 .services-cta {
@@ -817,7 +1113,7 @@ body {
   max-width: 520px;
 }
 
-/* hinnastokortit + selitteet */
+/* Hinnasto-runko */
 
 .pricing-main {
   padding: 40px 24px 140px;
@@ -843,78 +1139,60 @@ body {
   max-width: 540px;
 }
 
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
-  margin-bottom: 56px;
+/* Yksinkertainen hinnasto-osa */
+
+.pricing-simple {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 
-.pricing-card {
+/* Hintaesimerkki-boksi */
+
+.pricing-example {
   background: #f0e7d8;
   border-radius: 18px;
   padding: 22px 22px 24px;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.06);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 
-.pricing-card-label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #6b716a;
-}
-
-.pricing-card-title {
-  font-size: 1.25rem;
-  margin: 0;
+.pricing-example-title {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
   color: #0c2318;
 }
 
-.pricing-card-desc {
-  margin: 4px 0 4px;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: #233025;
-}
-
-.pricing-card-price {
-  margin: 4px 0 0;
+.pricing-example-price {
+  margin: 0 0 8px;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   color: #0c2318;
 }
 
-.pricing-card-note {
+.pricing-example-list {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: #3a463b;
-}
-
-/* Miten hinta muodostuu */
-
-.pricing-factors {
-  margin-bottom: 40px;
-}
-
-.pricing-factors-title {
-  font-size: 1.4rem;
-  margin: 0 0 10px;
-  color: #0c2318;
-}
-
-.pricing-factors-text {
-  margin: 0 0 10px;
-  font-size: 0.95rem;
+  padding-left: 1.2rem;
+  font-size: 0.96rem;
   line-height: 1.7;
   color: #233025;
 }
 
-.pricing-factors-list {
+/* Päätyosa + käyntisilta -kolumnit */
+
+.pricing-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pricing-column-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0c2318;
+}
+
+.pricing-column ul {
   margin: 0;
   padding-left: 1.2rem;
   font-size: 0.95rem;
@@ -922,65 +1200,29 @@ body {
   color: #233025;
 }
 
-/* matkakulut */
+/* Putkiponttoonit */
 
-.pricing-travel {
-  margin-bottom: 40px;
-  padding: 16px 18px 18px;
-  border-radius: 14px;
-  background: rgba(15, 41, 28, 0.06);
-  border: 1px solid rgba(15, 41, 28, 0.18);
-}
-
-.pricing-travel-title {
-  margin: 0 0 4px;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #0c2318;
-}
-
-.pricing-travel-text {
-  margin: 0;
+.pricing-pontoon {
   font-size: 0.95rem;
   line-height: 1.7;
   color: #233025;
 }
 
-/* CTA */
-
-.pricing-cta {
-  margin-top: 24px;
-  padding: 26px 24px 28px;
-  border-radius: 22px;
-  background: #0f291c;
-  color: #f6efe4;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.pricing-cta-text {
+.pricing-pontoon ul {
   margin: 0;
-  font-size: 1.02rem;
+  padding-left: 1.2rem;
+}
+
+/* Yleinen lisäinfo */
+
+.pricing-info {
+  margin-top: 8px;
+  font-size: 0.95rem;
   line-height: 1.7;
-  max-width: 460px;
+  color: #233025;
 }
 
-.pricing-cta .btn-primary {
-  background: #f6efe4;
-  color: #0f291c;
-  border-color: #f6efe4;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-}
-
-.pricing-cta .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
-}
-
-/* responsiivisuus hinnat-sivulle */
+/* Responsiivisuus hinnat-sivulle */
 
 @media (max-width: 900px) {
   .pricing-hero {
@@ -995,7 +1237,7 @@ body {
     padding: 24px 20px 96px;
   }
 
-  .pricing-grid {
+  .pricing-columns {
     grid-template-columns: 1fr;
   }
 }
@@ -1244,6 +1486,86 @@ body {
   }
 }
 
+/* GALLERIA-SIVU */
+
+.gallery-hero {
+  padding: 140px 24px 40px;
+  background: #f6efe4;
+}
+
+.gallery-hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.gallery-hero-title {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: #0c2318;
+  letter-spacing: -0.4px;
+}
+
+.gallery-hero-lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #233025;
+  max-width: 520px;
+}
+
+.gallery {
+  padding: 24px 24px 140px;
+  background: #f6efe4;
+}
+
+.gallery-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 260px;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .gallery-hero {
+    padding: 120px 20px 32px;
+  }
+
+  .gallery-hero-title {
+    font-size: 2.4rem;
+  }
+
+  .gallery {
+    padding: 16px 20px 96px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* TIETOA-SIVU (MARKUS-ESITTELY SIVU) */
 
 .about-hero {
@@ -1457,6 +1779,46 @@ body {
   }
 }
 
+
+/* Yhteys-sivu: Markus-info ennen lomaketta */
+
+.contact-markus-info {
+  max-width: 900px;
+  margin: 0 auto 80px;
+  background: #f0e7d8;
+  border-radius: 22px;
+  padding: 24px 24px 26px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+}
+
+.contact-markus-title {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+  color: #0c2318;
+  letter-spacing: -0.3px;
+}
+
+.contact-markus-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: #233025;
+}
+
+/* mobiilissa vähän tiiviimpi padding */
+
+@media (max-width: 900px) {
+  .contact-markus-info {
+    margin: 0 0 32px;
+    border-radius: 18px;
+    padding: 20px 18px 22px;
+  }
+
+  .contact-markus-title {
+    font-size: 1.4rem;
+  }
+}
+
 /* OTA YHTEYTTÄ -OSIO */
 
 .contact {
@@ -1516,11 +1878,19 @@ body {
   font: inherit;
   color: #233025;
   outline: none;
+  transition:
+    border-color 0.18s ease-out,
+    box-shadow 0.18s ease-out,
+    background-color 0.18s ease-out;
 }
 
 .contact-field input:focus,
 .contact-field textarea:focus {
   border-color: #0f291c;
+  background-color: #fbf6ec;
+  box-shadow:
+    0 0 0 1px rgba(15, 41, 28, 0.35),
+    0 0 0 4px rgba(15, 41, 28, 0.18);
 }
 
 .contact-submit {
@@ -1596,6 +1966,20 @@ body {
   display: block;
 }
 
+.contact-photo {
+  margin: 8px 0 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.contact-photo img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border-radius: 14px;
+}
+
 .contact-area {
   margin-top: auto;
 }
@@ -1609,6 +1993,26 @@ body {
 
 .contact-area-text {
   font-size: 1rem;
+  color: #233025;
+}
+
+.contact-person {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 16px;
+  margin-top: 8px;
+}
+
+.contact-person-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0c2318;
+}
+
+.contact-person-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
   color: #233025;
 }
 
@@ -1631,6 +2035,8 @@ body {
     margin: 0 auto;
   }
 }
+
+
 /* FOOTER / ALAPALKKI */
 .footer {
   background: #0f291c;
@@ -1678,13 +2084,60 @@ body {
   gap: 4px;
 }
 
+.footer-contact ul li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-contact-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-contact-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: #f6efe4;
+}
+
 .footer a {
   color: #f6efe4;
   text-decoration: none;
 }
 
 .footer a:hover {
-  text-decoration: underline;
+  text-decoration: none;
+}
+
+/* Footer link hover animation: text slides right, arrow grows in from left */
+.footer-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.30s ease-out;
+}
+
+.footer-links a::before {
+  content: "\2192"; /* → nuoli oikealle */
+  opacity: 0;
+  transform: translateX(-6px) scale(0.4);
+  transform-origin: center left;
+  transition: opacity 0.30s ease-out, transform 0.30s ease-out;
+  font-size: 0.75em;
+}
+
+.footer-links a:hover {
+  transform: translateX(6px);
+}
+
+.footer-links a:hover::before {
+  opacity: 1;
+  transform: translateX(0) scale(1);
 }
 
 .footer-bottom {
@@ -1715,4 +2168,16 @@ body {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+/* Smooth color transition if JS updates the variable */
+:root {
+  --hero-darken: 0;
+}
+.hero-darken {
+  background: rgba(0,0,0,var(--hero-darken));
+}
+/* Navigation left alignment fix */
+.nav-inner {
+  justify-content: flex-start !important;
+  gap: 24px;
 }

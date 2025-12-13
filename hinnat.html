@@ -11,13 +11,12 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="logo">Markus</div>
+      <div class="logo"></div>
       <nav class="nav-links">
         <a href="index.html">Etusivu</a>
         <a href="palvelut.html">Palvelut</a>
-        <a href="yhteys.html">Yhteydenotto</a>
-        <a href="portfolio.html">Aikaisemmat työni</a>
-        <a href="tietoa.html">Tietoa minusta</a>
+        <a href="yhteys.html">Yhteydenotot ja tietoa minusta</a>
+        <a href="portfolio.html">Galleria</a>
       </nav>
     </div>
   </header>
@@ -26,114 +25,75 @@
   <section class="pricing-hero">
     <div class="pricing-hero-inner">
       <h1 class="pricing-hero-title">Hinnasto</h1>
-      <p class="pricing-hero-lead">
-        Jokainen ranta on erilainen, joten tarkka hinta sovitaan aina tapauskohtaisesti.
-        Alla suuntaa-antavia esimerkkejä eri tyyppisistä töistä.
-      </p>
+          <p class="pricing-hero-lead">
+      Laituripaketin hinta määräytyy laiturin mitoista. Suunnitellaan yhdessä sinun rantaasi sopivin laituri.
+    </p>
     </div>
   </section>
 
-  <!-- HINNASTOKORTIT + SELITTEET -->
   <main class="pricing-main">
     <div class="pricing-main-inner">
 
-      <section aria-labelledby="pricing-packages">
-        <h2 id="pricing-packages" class="pricing-section-title">Esimerkkejä hintatasosta</h2>
+      <section class="pricing-simple" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading" class="pricing-section-title">Hinnasto</h2>
         <p class="pricing-intro">
-          Alla olevat hinnat antavat karkean kuvan siitä, millaisella budjetilla erilaiset laiturit ja työt
-          yleensä liikkuvat. Lopullinen hinta tarkentuu, kun tiedän tarkemmin rannan olosuhteet ja toiveesi.
+          Laituripaketin hinta määräytyy laiturin mitoista. Suunnitellaan yhdessä sinun rantaasi sopivin laituri.
         </p>
 
-        <div class="pricing-grid">
-          <!-- Pieni laituri -->
-          <article class="pricing-card">
-            <div class="pricing-card-label">Esimerkkikohde</div>
-            <h3 class="pricing-card-title">Pieni laituri mökille</h3>
-            <p class="pricing-card-desc">
-              Lyhyt ja matala laituri rauhalliseen poukamaan. Sopii hyvin uimiseen ja veneen
-              tilapäiseen kiinnitykseen.
-            </p>
-            <p class="pricing-card-price">Hinta alk. 1&nbsp;800&nbsp;€</p>
-            <p class="pricing-card-note">
-              Sisältää perusrungon, kansilaudat ja asennuksen normaaleihin rantaolosuhteisiin.
-            </p>
-          </article>
+        <!-- HINTAESIMERKKI -->
+        <article class="pricing-example">
+          <h3 class="pricing-example-title">Hintaesimerkki</h3>
+          <p class="pricing-example-price">2950&nbsp;€</p>
+          <ul class="pricing-example-list">
+            <li>4 × 2,4 metriä päätyosa</li>
+            <li>5 × 1,2 metriä käyntisilta</li>
+            <li>400 mm putkiponttoonilaituri</li>
+          </ul>
+        </article>
 
-          <!-- Isompi laituri -->
-          <article class="pricing-card">
-            <div class="pricing-card-label">Esimerkkikohde</div>
-            <h3 class="pricing-card-title">Isompi laituri uimiseen ja oleskeluun</h3>
-            <p class="pricing-card-desc">
-              Leveämpi laituri, jossa on tilaa tuoleille, pöydälle tai auringonottoon. Suunniteltu
-              aktiiviseen käyttöön.
-            </p>
-            <p class="pricing-card-price">Hinta alk. 2&nbsp;800&nbsp;€</p>
-            <p class="pricing-card-note">
-              Sisältää vahvemman rungon, suuremman tason ja mitoituksen rannan mukaan.
-            </p>
-          </article>
+        <!-- PÄÄTYOSA + KÄYNTISILTA -->
+        <div class="pricing-columns">
+          <section class="pricing-column">
+            <h3 class="pricing-column-title">Päätyosa</h3>
+            <ul>
+              <li>rungon reunat 48×148 kyllästetty</li>
+              <li>keskellä 48×95 kyllästetty ristirakenne</li>
+              <li>ruuvit kuumasinkittyä, kansi terassiruuveilla</li>
+              <li>kansilautavaihtoehdot: ruskea/vihreä 28×95 / 28×120</li>
+            </ul>
+          </section>
 
-          <!-- Korjaus & huolto -->
-          <article class="pricing-card">
-            <div class="pricing-card-label">Korjaus &amp; huolto</div>
-            <h3 class="pricing-card-title">Laiturin korjaus ja huolto</h3>
-            <p class="pricing-card-desc">
-              Esimerkiksi kansilautojen vaihto, laiturin suoristus tai kiinnitysten uusiminen
-              silloin, kun runko on vielä kunnossa.
-            </p>
-            <p class="pricing-card-price">Työ alk. 400&nbsp;€</p>
-            <p class="pricing-card-note">
-              Pienemmät työt voidaan hoitaa jopa yhden päivän käynnillä. Materiaalit ja laajuus
-              vaikuttavat lopulliseen hintaan.
-            </p>
-          </article>
+          <section class="pricing-column">
+            <h3 class="pricing-column-title">Käyntisilta</h3>
+            <ul>
+              <li>runko 48×125 ruskea/vihreä kyllästetty</li>
+            </ul>
+          </section>
 
-          <!-- Muut mökkirakenteet -->
-          <article class="pricing-card">
-            <div class="pricing-card-label">Muu mökkirakentaminen</div>
-            <h3 class="pricing-card-title">Portaat, tasanteet ja muut rakenteet</h3>
-            <p class="pricing-card-desc">
-              Esimerkiksi laiturin viereiset portaat, pienet terassitasot tai muut rantarakenteet,
-              jotka tukevat mökkielämää.
-            </p>
-            <p class="pricing-card-price">Sovitaan tapauskohtaisesti</p>
-            <p class="pricing-card-note">
-              Kerro millaista ratkaisua mietit, niin arvioin työn ja materiaalien hinnan erikseen.
-            </p>
-          </article>
+          <section class="pricing-column">
+            <h3 class="pricing-column-title">Laiturisaranat</h3>
+            <ul>
+              <li>Laiturisaranat kuumasinkittyä. Tukevat saranat rungon läpipulteilla rungon läpi porattuna.</li>
+            </ul>
+          </section>
         </div>
-      </section>
 
-      <!-- MITEN HINTA MUODOSTUU -->
-      <section class="pricing-factors" aria-labelledby="pricing-factors-title">
-        <h2 id="pricing-factors-title" class="pricing-factors-title">Miten hinta muodostuu?</h2>
-        <p class="pricing-factors-text">
-          Laiturin tai muun rantarakenteen hinta koostuu muutamasta päätekijästä:
-        </p>
-        <ul class="pricing-factors-list">
-          <li><strong>Rannan olosuhteet</strong> – veden syvyys, pohjan laatu, tuulensuunta ja jääolosuhteet.</li>
-          <li><strong>Laiturin koko</strong> – pituus, leveys ja mahdollinen oleskelutaso.</li>
-          <li><strong>Materiaalit</strong> – puulajin valinta, kiinnikkeet ja mahdolliset erikoisosat.</li>
-          <li><strong>Lisät</strong> – portaat, kaiteet, penkit ja muut varusteet.</li>
-        </ul>
-      </section>
+        <!-- PONTTOONIT -->
+        <section class="pricing-pontoon">
+          <h3 class="pricing-column-title">Putkiponttoonit</h3>
+          <ul>
+            <li>Putkiponttoonit 400 mm halkaisijaltaan. Saa myös 315 mm, mutta suosin kookkaampia ponttooneita. 400 mm ponttoonit antavat hyvän vakauden ja lisää kantavuutta.</li>
+            <li>Hitsatut päädyt ja laipat, jotka pultataan kuumasinkityillä pulteilla rungon läpi. Seinämäpaksuus 9,8 mm. Kestää talven yli järvessä. Toki on otettava huomioon, jos iso järvenselkä, jossa jäiden lähtö ja liikkuminen on voimakasta, voi olla hyvä ottaa laituri talveksi maihin.</li>
+          </ul>
+        </section>
 
-      <!-- MATKAKULUT -->
-      <section class="pricing-travel" aria-labelledby="pricing-travel-title">
-        <h2 id="pricing-travel-title" class="pricing-travel-title">Matkakulut</h2>
-        <p class="pricing-travel-text">
-          Toiminta-alueena on pääasiassa Keski-Suomi ja lähialueet. Pidemmistä matkoista sovitaan
-          matkakulut erikseen etukäteen, jotta kokonaisuus on sinulle selkeä.
-        </p>
-      </section>
-
-      <!-- CTA -->
-      <section class="pricing-cta" aria-labelledby="pricing-cta-title">
-        <p id="pricing-cta-title" class="pricing-cta-text">
-          Paras tapa saada tarkka hinta on laittaa viesti tai soittaa. Kerro lyhyesti rannan sijainti,
-          millaista laituria tai projektia mietit ja milloin toivoisit toteutusta.
-        </p>
-        <a href="yhteys.html" class="btn btn-primary">Kysy hinta-arvio</a>
+        <!-- YLEISTÄ INFOA -->
+        <section class="pricing-info">
+          <p>
+            Laituri tehdään valmiiksi asti. Kiinnikelenkit päädyissä, laiturin portaille paikka valmiina
+            kiinnittämistä varten. Laituri kelluu noin 40 cm veden pinnasta.
+          </p>
+        </section>
       </section>
 
     </div>
@@ -153,32 +113,45 @@
       <div class="footer-col footer-links">
         <h3 class="footer-col-title">Sivun osiot</h3>
         <ul>
-          <li><a href="tietoa.html">Tietoa minusta</a></li>
           <li><a href="palvelut.html">Palvelut</a></li>
           <li><a href="hinnat.html">Hinnasto</a></li>
-          <li><a href="portfolio.html">Aikaisemmat työni</a></li>
-          <li><a href="yhteys.html">Yhteydenotto</a></li>
+          <li><a href="portfolio.html">Galleria</a></li>
+          <li><a href="yhteys.html">Yhteydenotot ja tietoa minusta</a></li>
         </ul>
       </div>
 
       <div class="footer-col footer-contact">
         <h3 class="footer-col-title">Yhteystiedot</h3>
         <ul>
-          <li>📞 040 123 4567</li>
-          <li>✉️ markus@example.com</li>
-          <li>💬 WhatsApp / Facebook</li>
+          <li>
+            <span class="footer-contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 01.98-.26 11.72 11.72 0 003.68.59 1 1 0 011 1V20a1 1 0 01-1 1C11.4 21 3 12.6 3 2a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.59 3.68 1 1 0 01-.26.98l-2.2 2.2z" />
+              </svg>
+            </span>
+            <a href="tel:+358503535085">050 353 5085</a>
+          </li>
+          <li>
+            <span class="footer-contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v.01L12 13l8-6.99V6H4zm0 3.2V18h16V9.2l-7.38 5.41a2 2 0 01-2.24 0L4 9.2z" />
+              </svg>
+            </span>
+            <a href="mailto:markus.m.saarela@gmail.com">markus.m.saarela@gmail.com</a>
+          </li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
       <span class="footer-copy">
-        © 2025 Markus – Laiturit mökeille
+        © 2025 Markus Saarela – Laiturit mökeille
       </span>
       <span class="footer-credit">
-        Sivun toteutus: VekeVekkuli
+                Sivun toteutus: Webula.fi
       </span>
     </div>
   </footer>
+  <script src="javasricpt/markus.js"></script>
 </body>
 </html>

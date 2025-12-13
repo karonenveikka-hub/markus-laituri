@@ -9,13 +9,12 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="logo">Markus</div>
+      <div class="logo"></div>
       <nav class="nav-links">
         <a href="index.html">Etusivu</a>
         <a href="palvelut.html">Palvelut</a>
         <a href="hinnat.html">Hinnasto</a>
-        <a href="portfolio.html">Aikaisemmat työni</a>
-        <a href="tietoa.html">Tietoa minusta</a>
+        <a href="portfolio.html">Galleria</a>
       </nav>
     </div>
   </header>
@@ -32,6 +31,12 @@
 
   <!-- VARSINAINEN YHTEYS-OSIO (sama rakenne kuin etusivulla) -->
   <section id="yhteys" class="contact">
+    <div class="contact-markus-info">
+      <h2 class="contact-markus-title">Minusta</h2>
+      <p class="contact-markus-text">
+        Olen rakentanut putkiponttoonilaitureita useamman vuoden ajan. Kuuntelen ja toteutan asiakkaani toiveet huolella. Saamani palaute on ollut hyvää, joten eiköhän laiteta sinullekin laituri suunnittele ja tilaukseen. Laituri, mistä on mukava lähteä uimaan ja veneilemään.
+      </p>
+    </div>
     <div class="contact-inner">
       <!-- Vasen: otsikko + lomake -->
       <div class="contact-left">
@@ -63,14 +68,38 @@
       <!-- Oikea: yhteystiedot-kortti -->
       <aside class="contact-card">
         <h3 class="contact-card-title">Yhteystiedot</h3>
-        <ul class="contact-list">
-          <li><span class="contact-icon">📞</span>040 123 4567</li>
-          <li><span class="contact-icon">✉️</span>markus@example.com</li>
-          <li><span class="contact-icon">💬</span>WhatsApp / Facebook</li>
-        </ul>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <span class="contact-info-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+              </svg>
+            </span>
+            <span>Tmi Markus Saarela</span>
+          </div>
+
+          <div class="contact-info-item">
+            <span class="contact-info-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 01.98-.26 11.72 11.72 0 003.68.59 1 1 0 011 1V20a1 1 0 01-1 1C11.4 21 3 12.6 3 2a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.59 3.68 1 1 0 01-.26.98l-2.2 2.2z"/>
+              </svg>
+            </span>
+            <a href="tel:+358503535085">050-353 5085</a>
+          </div>
+
+          <div class="contact-info-item">
+            <span class="contact-info-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v.01L12 13l8-6.99V6H4zm0 3.2V18h16V9.2l-7.38 5.41a2 2 0 01-2.24 0L4 9.2z"/>
+              </svg>
+            </span>
+            <a href="mailto:markus.m.saarela@gmail.com">markus.m.saarela@gmail.com</a>
+          </div>
+        </div>
+
 
         <div class="contact-map">
-          <img src="photos/keskisuomi-map.png" alt="Toiminta-alue: Keski-Suomi" />
+          <img src="photos/suomi.markus.png" alt="Toiminta-alue: Keski-Suomi" />
         </div>
 
         <div class="contact-area">
@@ -95,32 +124,46 @@
       <div class="footer-col footer-links">
         <h3 class="footer-col-title">Sivun osiot</h3>
         <ul>
-          <li><a href="index.html#info">Tietoa minusta</a></li>
-          <li><a href="index.html#suunnittelu">Laiturit</a></li>
-          <li><a href="index.html#miksi">Miksi valita minut</a></li>
-          <li><a href="yhteys.html">Yhteydenotto</a></li>
+          <li><a href="palvelut.html">Palvelut</a></li>
+          <li><a href="hinnat.html">Hinnasto</a></li>
+          <li><a href="portfolio.html">Galleria</a></li>
+          <li><a href="yhteys.html">Yhteydenotot ja tietoa minusta</a></li>
         </ul>
       </div>
 
       <div class="footer-col footer-contact">
         <h3 class="footer-col-title">Yhteystiedot</h3>
         <ul>
-          <li>📞 040 123 4567</li>
-          <li>✉️ markus@example.com</li>
-          <li>💬 WhatsApp / Facebook</li>
+          <li>
+            <span class="footer-contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 01.98-.26 11.72 11.72 0 003.68.59 1 1 0 011 1V20a1 1 0 01-1 1C11.4 21 3 12.6 3 2a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.59 3.68 1 1 0 01-.26.98l-2.2 2.2z" />
+              </svg>
+            </span>
+            <a href="tel:+358503535085">050 353 5085</a>
+          </li>
+          <li>
+            <span class="footer-contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v.01L12 13l8-6.99V6H4zm0 3.2V18h16V9.2l-7.38 5.41a2 2 0 01-2.24 0L4 9.2z" />
+              </svg>
+            </span>
+            <a href="mailto:markus.m.saarela@gmail.com">markus.m.saarela@gmail.com</a>
+          </li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
       <span class="footer-copy">
-        © 2025 Markus – Laiturit mökeille
+        © 2025 Markus Saarela – Laiturit mökeille
       </span>
       <span class="footer-credit">
-        Sivun toteutus: VekeVekkuli
+        Sivun toteutus: Webula.fi
       </span>
     </div>
   </footer>
+  <script src="javasricpt/markus.js"></script>
 </body>
 </html>
 
